@@ -10,8 +10,10 @@ mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('MongoDB veritabanına başarıyla bağlanıldı.'))
   .catch(err => console.error('Veritabanı bağlantı hatası:', err));
 
+const cors = require('cors');
 const attendanceRoutes = require('./routes/attendance');
 
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

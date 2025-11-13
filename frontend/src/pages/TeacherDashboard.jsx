@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import axios from '../api/axios'; // Güncellendi: axios instance'ı kullanılıyor
 
 const TeacherDashboard = () => {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -27,7 +27,8 @@ const TeacherDashboard = () => {
     setError('');
 
     try {
-      const response = await axios.post('/api/attendance/upload', formData, {
+      // Düzeltildi: Yolun başındaki / kaldırıldı
+      const response = await axios.post('attendance/upload', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
